@@ -1,0 +1,12 @@
+services:
+  inventree-server:
+    build: .
+    image: local-inventree:latest
+    privileged: true                    # jeśli chcesz USB raw
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    volumes:
+      - /var/run/cups/cups.sock:/var/run/cups/cups.sock
+    environment:
+      - CUPS_SERVER=unix:///var/run/cups/cups.sock
+    restart: unless-stopped
